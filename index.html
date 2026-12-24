@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="safepath-phone" content="1">
+  <meta name="robots" content="noindex">
+  <title>Safe-Path 알림</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="alert.css">
+</head>
+<body>
+  <main>
+    <h1>Safe-Path 알림</h1>
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <section aria-label="지금 알림">
+      <div id="open"></div>
+    </section>
+
+    <section>
+      <h2>이 폰에서 알림 받기</h2>
+      <p id="cannot" class="cannot" hidden></p>
+      <p id="scan" hidden>관리자 PC의 알림 화면에서 <b>폰 등록 QR 만들기</b>를 누르고, 나온 그림을 폰 카메라로 찍어 주세요.</p>
+
+      <form id="form" hidden>
+        <label for="name">누구 폰인가요?</label>
+        <input id="name" maxlength="20" autocomplete="name" placeholder="예: 김철수" required>
+        <fieldset>
+          <legend>역할</legend>
+          <label class="pick"><input type="radio" name="role" value="ADMIN" checked> <span><b>관리자</b> 가장 먼저 받아요</span></label>
+          <label class="pick"><input type="radio" name="role" value="BACKUP"> <span><b>예비 관리자</b> 관리자가 확인하지 않으면 받아요</span></label>
+        </fieldset>
+        <button class="main">알림 받기</button>
+        <p class="small">누르면 크롬이 허용할지 물어요. <b>허용</b>을 눌러 주세요.</p>
+      </form>
+
+      <div id="done" hidden>
+        <p id="who" class="who"></p>
+        <p class="small">위험하면 이 폰이 울려요. 이 화면은 닫아도 돼요.</p>
+        <button id="off" class="plain">이 폰에서 끄기</button>
+      </div>
+      <p id="result" class="result" role="status" hidden></p>
+    </section>
+  </main>
+  <noscript>이 화면은 자바스크립트를 켜야 보여요.</noscript>
+  <script src="relay.js"></script>
+  <script src="can.js"></script>
+  <script src="phone.js"></script>
+</body>
+</html>
