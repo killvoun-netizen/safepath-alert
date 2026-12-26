@@ -30,10 +30,17 @@ async function tellPages(m) {
   for (const c of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) c.postMessage({ type: 'PUSH', alert: m })
 }
 
-const tagOf = (m) => 'sp-' + (m.alertId || (m.type === 'TEST' ? 'test' : 'unknown'))
+const TEST = 'sp-test' // 등록이 끝났다는 알림과 시험 알림. 시험은 보낼 때마다 번호(test-…)가 달라 새로 뜬다
+const tagOf = (m) => (m.type === 'TEST' ? TEST : 'sp-' + (m.alertId || 'unknown'))
 
 async function show(m) {
   const tag = tagOf(m)
+  if (tag.startsWith(TEST)) {
+    await put(m, tag)
+    // 새것을 띄운 다음 앞서 보낸 시험을 치운다. 쌓이지 않게. 진짜 알림은 건드리지 않는다
+    for (const n of await self.registration.getNotifications()) if (n.tag.startsWith(TEST) && n.tag !== tag) n.close()
+    return
+  }
   // 인터넷 사정으로 순서가 바뀌어 옛 알림이 늦게 오면, 새 글을 그대로 두고 울리지 않는다
   const newer = (await self.registration.getNotifications({ tag })).find((n) => n.data && n.data.no > m.no)
   if (newer) return put({ ...newer.data, sound: false }, tag)

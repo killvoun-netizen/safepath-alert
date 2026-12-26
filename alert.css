@@ -26,6 +26,7 @@ fieldset { border: 0; margin: 0 0 14px; padding: 0; }
 .result { margin: 12px 0 0; background: #e0f2fe; }
 .result.bad { background: #fee2e2; }
 .card { border-radius: 14px; padding: 16px; margin-bottom: 12px; background: #fff; border-left: 8px solid var(--soft); }
+.card.CAUTION { background: #ffedd5; border-color: #ea580c; }
 .card.FAULT { border-color: #d97706; }
 .card.CHECK { border-color: #2563eb; }
 .card.DANGER { background: var(--red); border-color: #7f1d1d; color: #fff; }
@@ -46,3 +47,9 @@ fieldset { border: 0; margin: 0 0 14px; padding: 0; }
 button.plain { border: 0; background: none; color: var(--soft); font-weight: 400; font-size: 15px; padding: 10px 0; text-decoration: underline; }
 .qr { text-align: center; margin-top: 14px; }
 .qr svg { width: min(100%, 420px); background: #fff; fill: #000; }
+.steps { text-align: left; margin: 0 0 6px; padding-left: 24px; }
+.steps li { margin-bottom: 4px; }
+.step, #form label[for=name], #form legend { margin: 0 0 6px; padding: 0; }
+summary { font-size: 18px; font-weight: 700; min-height: 40px; cursor: pointer; }
+.loud { background: #fef3c7; border-radius: 10px; padding: 12px; margin: 0 0 12px; font-size: 16px; }
+#louder { margin-top: 12px; } #louder summary { cursor: pointer; padding: 8px 0; font-weight: 600; } #louder h3 { font-size: 16px; margin: 12px 0 4px; } #louder li { margin: 6px 0; }

@@ -7,9 +7,9 @@
   const QR = 'safepath.qr' // 찍은 QR. 화면을 새로 고쳐도 다시 찍지 않게 이 탭에만 둔다
   const TRIES = 2 // 등록을 보내 보는 횟수 (임시)
   const WAIT = 15000 // 한 번 보내고 서버의 답을 기다리는 시간 (밀리초, 임시)
-  const ROLE = { ADMIN: '관리자', BACKUP: '예비 관리자' }
+  const ROLE = { ADMIN: '관리자', BACKUP: '부관리자' }
   const HERE = new URL('./', location.href).pathname
-  const { whyNot, subscribe, unsubscribe, plain } = window.SafePathCan
+  const { whyNot, watch, subscribe, unsubscribe, plain } = window.SafePathCan
   const relay = window.SafePathRelay
   const $ = (id) => document.getElementById(id)
 
@@ -103,7 +103,7 @@
         kept.set(ME, me)
         qr = null
         tab.set(QR, null)
-        return '등록했어요. 방금 시험 알림이 왔어요. 이제 이 화면은 닫아도 돼요.'
+        return '등록했어요. 방금 온 알림에서 소리가 났는지 보세요. 안 났으면 폰을 소리로 바꿔 주세요. 이 화면은 닫아도 돼요.'
       }
     }
     throw new Error('서버의 답이 없어요. PC의 서버가 켜져 있는지 보고, QR을 새로 만들어 다시 찍어 주세요.')
@@ -139,7 +139,7 @@
     const answer = hear((x) => x.type === 'QUIET' && x.alertId === m.alertId, WAIT)
     try {
       await relay.send(m.link, { type: 'ACK', phoneId: m.phoneId, alertId: m.alertId, ticket: m.ticket })
-      if (await answer) return say($('notice'), '확인했어요. 대피 안내는 계속돼요.')
+      if (await answer) return say($('notice'), m.alertId.startsWith('test-') ? '시험 알림을 확인했어요.' : m.kind === 'DANGER' ? '확인했어요. 대피 안내는 계속돼요.' : '확인했어요.')
       say($('notice'), '확인이 아직 전해지지 않았어요. 다시 눌러 주세요.', true)
     } catch (e) {
       say($('notice'), plain(e), true)
@@ -167,6 +167,8 @@
     const why = whyNot()
     say($('cannot'), why)
     $('form').hidden = !!why || !qr
+    $('loud').hidden = !!why || (!qr && !me) // 등록하기 전에도, 등록한 뒤에도 보인다
+    $('louder').hidden = !!why || !me || !!qr
     $('scan').hidden = !!why || !!qr || !!me
     $('done').hidden = !me || !!qr
     for (const b of document.querySelectorAll('#form button, #off')) b.disabled = busy
@@ -180,7 +182,10 @@
   $('form').addEventListener('submit', (e) => {
     e.preventDefault()
     const name = $('name').value.trim()
-    if (!name) return say($('result'), '이름을 적어 주세요.', true)
+    if (!name) {
+      say($('result'), '1번 이름이 비어 있어요. 이름을 적고 다시 눌러 주세요.', true)
+      return $('name').focus()
+    }
     const role = document.querySelector('input[name=role]:checked').value
     run(() => turnOn(name, role))
   })
@@ -202,6 +207,7 @@
     readHash()
     draw()
   })
+  watch(draw)
   readHash()
   draw()
 })()
