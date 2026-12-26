@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="safepath-phone" content="1">
+  <meta name="robots" content="noindex">
+  <title>Safe-Path 알림</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="alert.css">
+</head>
+<body>
+  <main>
+    <h1>Safe-Path 알림</h1>
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <section aria-label="지금 알림">
+      <div id="open"></div>
+    </section>
+
+    <section>
+      <h2>이 폰에서 알림 받기</h2>
+      <p id="cannot" class="cannot" hidden></p>
+      <p id="scan" hidden>관리자 PC의 알림 화면에서 <b>폰 등록 QR 만들기</b>를 누르고, 나온 그림을 폰 카메라로 찍어 주세요.</p>
+
+      <p id="loud" class="loud" hidden><b>폰 소리를 켜 두세요.</b> 무음, 진동, 방해 금지로 두면 불이 나도 소리가 나지 않아요. 우리 알림은 이 설정을 바꿀 수 없어요.</p>
+
+      <form id="form" hidden novalidate>
+        <label for="name"><b>1. 이름</b>을 적어요</label>
+        <input id="name" maxlength="20" autocomplete="name" placeholder="예: 김철수" required>
+        <fieldset>
+          <legend><b>2. 역할</b>을 골라요</legend>
+          <label class="pick"><input type="radio" name="role" value="ADMIN" checked> <span><b>관리자</b> 점검할 일과 경계 알림을 가장 먼저 받아요</span></label>
+          <label class="pick"><input type="radio" name="role" value="BACKUP"> <span><b>부관리자</b> 관리자가 답이 없으면 이어서 받아요</span></label>
+        </fieldset>
+        <p class="small">위험하면 역할과 상관없이 등록한 폰이 모두 바로 울려요.</p>
+        <p class="step"><b>3. 아래 단추</b>를 누르고, 크롬이 물으면 <b>허용</b>을 눌러요</p>
+        <button class="main">알림 받기</button>
+      </form>
+
+      <div id="done" hidden>
+        <p id="who" class="who"></p>
+        <p class="small">위험하면 이 폰이 울려요. 이 화면은 닫아도 돼요.</p>
+        <button id="off" class="plain">이 폰에서 끄기</button>
+      </div>
+      <p id="result" class="result" role="status" hidden></p>
+
+      <details id="louder" hidden>
+        <summary>소리가 작거나 안 나면</summary>
+        <p class="small">폰과 버전마다 메뉴 이름이 조금 달라요.</p>
+        <h3>삼성 갤럭시</h3>
+        <ol>
+          <li><b>알림 음량:</b> 설정 → 소리 및 진동 → 음량 → <b>알림</b>을 올려요. 벨소리와 따로예요.</li>
+          <li><b>크롬 알림:</b> 설정 → 알림 → 앱 알림 → Chrome에서 소리와 팝업을 켜요.</li>
+          <li><b>다른 소리로 바꾸기:</b> 설정 → 알림 → 고급 설정 → 앱별 알림 카테고리 관리를 켜요. 그다음 앱 알림 → Chrome → <b>알림 카테고리</b>에서 소리를 골라요.</li>
+          <li><b>방해 금지:</b> 설정 → 알림 → 방해 금지를 꺼요. 켜 두려면 그 안의 <b>앱 알림</b>에 Chrome을 넣어요.</li>
+          <li><b>늦게 오면:</b> 설정 → 디바이스 케어 → 배터리 → 백그라운드 앱 사용 제한 → <b>자동 절전 예외 앱</b>에 Chrome을 넣어요.</li>
+        </ol>
+        <h3>다른 안드로이드 폰</h3>
+        <ol>
+          <li><b>알림 음량:</b> 볼륨 버튼을 누르고, 나온 메뉴 그림을 눌러 <b>알림</b>을 올려요.</li>
+          <li><b>크롬 알림:</b> 설정 → 알림 → 앱 알림 → Chrome에서 "무음"이 아닌 "알림"으로 두고 <b>화면 표시로 알림</b>을 켜요.</li>
+          <li><b>방해 금지:</b> 설정 → 모드 → 방해 금지 → 알림 필터 → <b>앱</b>에 Chrome을 넣어요.</li>
+        </ol>
+        <p class="small">설정 → 알림에 <b>알림 쿨다운</b>이 있으면 꺼 주세요. 알림이 이어서 오면 소리를 줄이는 기능이에요.</p>
+        <p><b>다 바꿨으면</b> PC의 알림 화면에서 <b>시험 알림 보내기</b>를 눌러 소리를 들어 보세요.</p>
+      </details>
+    </section>
+  </main>
+  <noscript>이 화면은 자바스크립트를 켜야 보여요.</noscript>
+  <script src="relay.js"></script>
+  <script src="can.js"></script>
+  <script src="phone.js"></script>
+</body>
+</html>
